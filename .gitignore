@@ -12,9 +12,11 @@ tree.py
 # Environments
 .env
 .venv
+load_env.sh
 
 #DB
 *.db
+data/
 
 
 

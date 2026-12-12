@@ -1,0 +1,25 @@
+services:
+  bot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: telegram-moderation-bot:latest
+    container_name: telegram-moderation-bot
+    environment:
+      TOKEN: ${TOKEN:?TOKEN is not exported; source load_env.sh first}
+      API_OPEN_AI: ${API_OPEN_AI:?API_OPEN_AI is not exported; source load_env.sh first}
+      INVITES_TO_POST: ${INVITES_TO_POST:?INVITES_TO_POST is not exported; source load_env.sh first}
+      TIME_BEFORE_DELETING_WELCOME_MSG: ${TIME_BEFORE_DELETING_WELCOME_MSG:?TIME_BEFORE_DELETING_WELCOME_MSG is not exported; source load_env.sh first}
+      TIME_BEFORE_DELETING_FAREWELL_MSG: ${TIME_BEFORE_DELETING_FAREWELL_MSG:?TIME_BEFORE_DELETING_FAREWELL_MSG is not exported; source load_env.sh first}
+      TIME_BEFORE_DELETING_WARNING: ${TIME_BEFORE_DELETING_WARNING:?TIME_BEFORE_DELETING_WARNING is not exported; source load_env.sh first}
+      DB_PATH: /app/data/users.db
+      DB_POST_PATH: /app/data/posts.db
+    volumes:
+      - bot_data:/app/data
+      - ./database:/legacy-database:ro
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 30s
+
+volumes:
+  bot_data:
