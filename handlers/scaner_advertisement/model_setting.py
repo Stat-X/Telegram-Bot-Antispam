@@ -16,7 +16,7 @@ async def is_advertisement(text: str, prompt: str) -> bool:
     response = await loop.run_in_executor(
         None,
         lambda: client.responses.create(
-            model="gpt-5-nano",
+            model="gpt-6-luna",
             input=ready_prompt
         )
     )
